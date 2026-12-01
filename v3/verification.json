@@ -1,14 +1,13 @@
 {
-  "kind": "proposal_contract_tests",
-  "production_model_api_tested": false,
-  "compiled_graphs": 8,
-  "declared_edges_exercised": 109,
-  "scenario_node_visits": 1053,
-  "scenario_count": 41,
-  "notion_rows_mapped": 23,
-  "output_profiles": 13,
-  "semantic_output_quality_tested": false,
-  "requirements_mapped": 52,
-  "external_dependencies": 13,
-  "future_requirements": 1
+  "commit": "dc84a520087e72a14c826cba7db1acdca5bab0ec",
+  "graphs": 7,
+  "registered_nodes": 25,
+  "tools": 15,
+  "state_fields": 61,
+  "requirements": 52,
+  "synthetic_turns": 12,
+  "node_executions": 147,
+  "observed_registered_nodes": 25,
+  "live_model_or_database_test": false,
+  "content_sha256": "01834e5269620e1eec7832e083f0269462746f20983ffc543e79d0e68df5f81d"
 }

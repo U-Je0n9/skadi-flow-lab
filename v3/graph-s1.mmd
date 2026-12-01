@@ -1,16 +1,6 @@
 flowchart TD
-    read_alarms["read_alarms · 범위 내 미해결 알람"]
-    alarm_gate["alarm_gate · 조회 상태 확인"]
-    rank_alarms["rank_alarms · 정렬·개수·추천 구성"]
-    remember_list["remember_list · 선택 가능한 목록 보존"]
-    no_alarms["no_alarms · 빈 범위 결과"]
-    unavailable["unavailable · 부분 실패 표시"]
-    result["result · 알람 결과 반환"]
-    read_alarms --> alarm_gate
-    alarm_gate -->|"성공·결과 있음"| rank_alarms
-    alarm_gate -->|"성공·0건"| no_alarms
-    alarm_gate -->|"실패"| unavailable
-    rank_alarms --> remember_list
-    remember_list --> result
-    no_alarms --> result
-    unavailable --> result
+  __start__["__start__ · START"]
+  read_ranked_alarms["read_ranked_alarms · 알람 순위·요청 개수 적용"]
+  __end__["__end__ · END"]
+  __start__ --> read_ranked_alarms
+  read_ranked_alarms --> __end__

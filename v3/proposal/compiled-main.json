@@ -1,0 +1,476 @@
+{
+  "nodes": [
+    {
+      "id": "__start__",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "__start__"
+      }
+    },
+    {
+      "id": "load_context",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "load_context"
+      }
+    },
+    {
+      "id": "interpret_turn",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "interpret_turn"
+      }
+    },
+    {
+      "id": "recover_context",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "recover_context"
+      }
+    },
+    {
+      "id": "prepare_input",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "prepare_input"
+      }
+    },
+    {
+      "id": "select_task",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "select_task"
+      }
+    },
+    {
+      "id": "resolve_targets",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "resolve_targets"
+      }
+    },
+    {
+      "id": "route_request",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "route_request"
+      }
+    },
+    {
+      "id": "apply_control",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "apply_control"
+      }
+    },
+    {
+      "id": "clarify",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "clarify"
+      }
+    },
+    {
+      "id": "S1",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "S1"
+      }
+    },
+    {
+      "id": "S2",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "S2"
+      }
+    },
+    {
+      "id": "S3",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "S3"
+      }
+    },
+    {
+      "id": "S4",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "S4"
+      }
+    },
+    {
+      "id": "S5",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "S5"
+      }
+    },
+    {
+      "id": "S6",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "S6"
+      }
+    },
+    {
+      "id": "collect_task_result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "collect_task_result"
+      }
+    },
+    {
+      "id": "POST",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "POST"
+      }
+    },
+    {
+      "id": "verify_result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "verify_result"
+      }
+    },
+    {
+      "id": "compose_answer",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "compose_answer"
+      }
+    },
+    {
+      "id": "validate_output",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "validate_output"
+      }
+    },
+    {
+      "id": "repair_answer",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "repair_answer"
+      }
+    },
+    {
+      "id": "finish",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "finish"
+      }
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "source": "POST",
+      "target": "select_task",
+      "conditional": true
+    },
+    {
+      "source": "S1",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "S2",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "S3",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "S4",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "S5",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "S6",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "__start__",
+      "target": "load_context"
+    },
+    {
+      "source": "apply_control",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "clarify",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "collect_task_result",
+      "target": "POST",
+      "conditional": true
+    },
+    {
+      "source": "compose_answer",
+      "target": "validate_output",
+      "conditional": true
+    },
+    {
+      "source": "interpret_turn",
+      "target": "apply_control",
+      "conditional": true
+    },
+    {
+      "source": "interpret_turn",
+      "target": "recover_context",
+      "conditional": true
+    },
+    {
+      "source": "load_context",
+      "target": "interpret_turn",
+      "conditional": true
+    },
+    {
+      "source": "prepare_input",
+      "target": "POST",
+      "conditional": true
+    },
+    {
+      "source": "prepare_input",
+      "target": "select_task",
+      "conditional": true
+    },
+    {
+      "source": "recover_context",
+      "target": "prepare_input",
+      "conditional": true
+    },
+    {
+      "source": "repair_answer",
+      "target": "validate_output",
+      "conditional": true
+    },
+    {
+      "source": "resolve_targets",
+      "target": "route_request",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "S1",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "S2",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "S3",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "S4",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "S5",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "S6",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "apply_control",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
+      "target": "clarify",
+      "conditional": true
+    },
+    {
+      "source": "select_task",
+      "target": "resolve_targets",
+      "conditional": true
+    },
+    {
+      "source": "select_task",
+      "target": "verify_result",
+      "conditional": true
+    },
+    {
+      "source": "validate_output",
+      "target": "finish",
+      "conditional": true
+    },
+    {
+      "source": "validate_output",
+      "target": "repair_answer",
+      "conditional": true
+    },
+    {
+      "source": "verify_result",
+      "target": "compose_answer",
+      "conditional": true
+    },
+    {
+      "source": "finish",
+      "target": "__end__"
+    }
+  ]
+}

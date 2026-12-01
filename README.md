@@ -115,14 +115,31 @@ python3 -m http.server 4182 --bind 127.0.0.1 --directory dist
 
 소스가 동시에 수정 중일 때는 `ai/src/skadi_ai`의 Python 파일을 임시 폴더에 복사하고 `SKADI_SOURCE_DIR=/임시경로/skadi_ai`를 `export_graph.py`, `control_flow.py`, `capture.py`, 검증 명령에 동일하게 지정할 수 있습니다. 공개 산출물에는 소스 디렉터리 경로가 아니라 파일별 해시만 포함합니다. `verify.py`는 기본적으로 현재 인접 제품 소스와 해시를 비교해 오래된 캡처를 감지합니다.
 
-## v3 · S1–S6 제안 설계 (2026-12-01 보완)
 
-- 공개 주소: https://u-je0n9.github.io/skadi-flow-lab/?version=3
-- 기존 v2/v2.1/v2.2를 보존하고 v3만 갱신했습니다.
-- 8개 그래프, 80개 제안 노드, 15개 MCP 계약, 52개 요구사항, 41개 합성 시나리오를 제공합니다.
-- 같은 세션의 대화 원문·사건·표시 목록을 통한 기억 복원, 입력 정정 선반영, 작업별 대상·기간 분리, 체크리스트 선행 조건과 조치 이후 측정값 확인을 반영했습니다.
-- 출력 계약 13종과 노션 요구사항 23행의 대응 관계, 노드별 입력·출력·State와 전체 Markdown 설계서를 확인할 수 있습니다.
-- 실제 서비스 구현이 아닌 제안 설계입니다. 모델·DB·MCP를 호출하지 않으며 합성 입력과 예상 결과를 재생합니다.
-- `v3/model.py`, `scenarios.py`, `contracts.py`, `design-notes.md`, `db-contract.md`, `model-plan.md`, `notion-coverage.json`이 설계 원본입니다. `python3 v3/build.py`로 `dist/v3/`를 생성합니다.
-- LangGraph가 설치된 Python으로 `v3/verify.py`를 실행하면 그래프 8개·연결 109개·시나리오 41개의 계약을 검사합니다. 실제 모델의 응답 품질 검사는 아닙니다.
-- GitHub Pages는 저장소 루트를 제공합니다. v3 변경 후 `dist/v3/`의 생성 파일을 `v3/`에 복사하여 게시합니다.
+
+## v3 · PR #111 실제 구현 반영
+
+`?version=3`는 제품 커밋 `dc84a520087e72a14c826cba7db1acdca5bab0ec` 기준입니다.
+부모 15개 + S1–S6 내부 10개 등록 노드, 함수 내부 조건, MCP 15개, State 선언 61개와 실제 결정 JSON Schema를 제공합니다.
+이전 80개 제안 노드와 41개 예상 시나리오는 `v3/proposal/`에 보관했습니다.
+
+- `v3/runtime/export.py`: 읽기 전용으로 실제 그래프·조건·함수 위치·스키마·소스 해시 추출
+- `v3/runtime/snapshot.json`: 고정된 PR 구현 구조 (제품 전체 원문 포함하지 않음)
+- `v3/runtime/capture.py`: 실제 compiled graph에 합성 모델·도구를 주입해 12턴 실행
+- `v3/runtime/traces.json`: 등록 노드 25개에서 관측한 147회 실행; 성공과 근거 부족·일부 조회 실패 경로 포함
+- `v3/runtime/annotations.py`: 노드·State·도구 설명과 요구사항별 한계
+- `v3/runtime/index.html`, `app.js`, `style.css`: 현재 구현 화면
+- `v3/build.py`, `verify.py`: 제품 파일을 쓰지 않는 사이트 생성·정합성 검사
+
+```sh
+python3 v3/build.py
+python3 v3/verify.py
+node --check dist/v3/app.js
+# 제품 코드가 있을 때만 구조/실행 기록 갱신 (모델·DB 호출 없음)
+/path/to/ai/.venv/bin/python v3/runtime/export.py --project /path/to/final-project
+/path/to/ai/.venv/bin/python v3/runtime/capture.py --project /path/to/final-project
+```
+
+재생 입력·모델 결정·도구 결과는 합성 테스트 데이터입니다. 실제 제품의 노드 함수 실행을 기록했지만 실모델 언어 이해·실제 RAG 검색·DB 통합 품질을 입증하는 자료는 아닙니다. 체크리스트 사례는 근거가 없는 분기, 보고서 사례는 실제 수행 조치가 없는 분기를 보여줍니다.
+
+사용자 체크박스 조작을 막는 제한은 없습니다. AI 보류 안내와 센서 검증 판단은 별도이며, 차트의 페이지 새로고침 후 복원은 완료 범위로 표시하지 않습니다. GitHub Pages에는 `dist/v3/`를 루트의 `v3/`로 복사하고 생성 스크립트와 `runtime/`, `proposal/` 소스를 함께 보관합니다. 제품 main과 PR은 변경하지 않습니다.

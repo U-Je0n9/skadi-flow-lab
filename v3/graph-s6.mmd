@@ -1,19 +1,6 @@
 flowchart TD
-    report_gate["report_gate · 조회인가 생성인가"]
-    read_report["read_report · 기존 초안 조회"]
-    collect_facts["collect_facts · 보고 사실 모으기"]
-    draft_report["draft_report · 필드별 초안 작성"]
-    validate_report["validate_report · 필수값·근거 검사"]
-    save_report["save_report · 초안 저장"]
-    missing["missing · 필요한 사실만 확인"]
-    result["result · 보고서 링크 반환"]
-    report_gate -->|"조회"| read_report
-    report_gate -->|"생성"| collect_facts
-    read_report --> result
-    collect_facts --> draft_report
-    draft_report --> validate_report
-    validate_report -->|"필드/근거 충족"| save_report
-    validate_report -->|"필수 사실 부족"| missing
-    save_report -->|"성공"| result
-    save_report -->|"실패"| missing
-    missing --> result
+  __start__["__start__ · START"]
+  validate_and_save_draft["validate_and_save_draft · 보고서 조회 또는 초안 저장"]
+  __end__["__end__ · END"]
+  __start__ --> validate_and_save_draft
+  validate_and_save_draft --> __end__

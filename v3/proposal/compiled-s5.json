@@ -1,0 +1,148 @@
+{
+  "nodes": [
+    {
+      "id": "__start__",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "__start__"
+      }
+    },
+    {
+      "id": "plan_evidence",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "plan_evidence"
+      }
+    },
+    {
+      "id": "retrieve_evidence",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "retrieve_evidence"
+      }
+    },
+    {
+      "id": "relation_gate",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "relation_gate"
+      }
+    },
+    {
+      "id": "read_relations",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "read_relations"
+      }
+    },
+    {
+      "id": "reason_answer",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "reason_answer"
+      }
+    },
+    {
+      "id": "result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "result"
+      }
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "source": "__start__",
+      "target": "plan_evidence"
+    },
+    {
+      "source": "plan_evidence",
+      "target": "relation_gate",
+      "conditional": true
+    },
+    {
+      "source": "plan_evidence",
+      "target": "retrieve_evidence",
+      "conditional": true
+    },
+    {
+      "source": "read_relations",
+      "target": "reason_answer",
+      "conditional": true
+    },
+    {
+      "source": "read_relations",
+      "target": "retrieve_evidence",
+      "conditional": true
+    },
+    {
+      "source": "reason_answer",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "relation_gate",
+      "target": "read_relations",
+      "conditional": true
+    },
+    {
+      "source": "relation_gate",
+      "target": "reason_answer",
+      "conditional": true
+    },
+    {
+      "source": "retrieve_evidence",
+      "target": "relation_gate",
+      "conditional": true
+    },
+    {
+      "source": "result",
+      "target": "__end__"
+    }
+  ]
+}

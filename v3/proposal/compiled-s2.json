@@ -1,0 +1,184 @@
+{
+  "nodes": [
+    {
+      "id": "__start__",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "__start__"
+      }
+    },
+    {
+      "id": "plan_telemetry",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "plan_telemetry"
+      }
+    },
+    {
+      "id": "read_telemetry",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "read_telemetry"
+      }
+    },
+    {
+      "id": "telemetry_gate",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "telemetry_gate"
+      }
+    },
+    {
+      "id": "analyze_telemetry",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "analyze_telemetry"
+      }
+    },
+    {
+      "id": "procedure_gate",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "procedure_gate"
+      }
+    },
+    {
+      "id": "read_procedure",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "read_procedure"
+      }
+    },
+    {
+      "id": "unavailable",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "unavailable"
+      }
+    },
+    {
+      "id": "result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "result"
+      }
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "source": "__start__",
+      "target": "plan_telemetry"
+    },
+    {
+      "source": "analyze_telemetry",
+      "target": "procedure_gate",
+      "conditional": true
+    },
+    {
+      "source": "plan_telemetry",
+      "target": "procedure_gate",
+      "conditional": true
+    },
+    {
+      "source": "plan_telemetry",
+      "target": "read_telemetry",
+      "conditional": true
+    },
+    {
+      "source": "procedure_gate",
+      "target": "read_procedure",
+      "conditional": true
+    },
+    {
+      "source": "procedure_gate",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "read_procedure",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "read_telemetry",
+      "target": "telemetry_gate",
+      "conditional": true
+    },
+    {
+      "source": "telemetry_gate",
+      "target": "analyze_telemetry",
+      "conditional": true
+    },
+    {
+      "source": "telemetry_gate",
+      "target": "unavailable",
+      "conditional": true
+    },
+    {
+      "source": "unavailable",
+      "target": "procedure_gate",
+      "conditional": true
+    },
+    {
+      "source": "result",
+      "target": "__end__"
+    }
+  ]
+}
