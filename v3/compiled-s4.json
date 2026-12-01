@@ -1,0 +1,225 @@
+{
+  "nodes": [
+    {
+      "id": "__start__",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "__start__"
+      }
+    },
+    {
+      "id": "checklist_context",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "checklist_context"
+      }
+    },
+    {
+      "id": "preparation_gate",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "preparation_gate"
+      }
+    },
+    {
+      "id": "read_standby",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "read_standby"
+      }
+    },
+    {
+      "id": "read_instructions",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "read_instructions"
+      }
+    },
+    {
+      "id": "draft_checklist",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "draft_checklist"
+      }
+    },
+    {
+      "id": "validate_checklist",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "validate_checklist"
+      }
+    },
+    {
+      "id": "repair_items",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "repair_items"
+      }
+    },
+    {
+      "id": "save_checklist",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "save_checklist"
+      }
+    },
+    {
+      "id": "hold",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "hold"
+      }
+    },
+    {
+      "id": "result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "result"
+      }
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "source": "__start__",
+      "target": "checklist_context"
+    },
+    {
+      "source": "checklist_context",
+      "target": "preparation_gate",
+      "conditional": true
+    },
+    {
+      "source": "draft_checklist",
+      "target": "validate_checklist",
+      "conditional": true
+    },
+    {
+      "source": "hold",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "preparation_gate",
+      "target": "read_instructions",
+      "conditional": true
+    },
+    {
+      "source": "preparation_gate",
+      "target": "read_standby",
+      "conditional": true
+    },
+    {
+      "source": "read_instructions",
+      "target": "draft_checklist",
+      "conditional": true
+    },
+    {
+      "source": "read_standby",
+      "target": "read_instructions",
+      "conditional": true
+    },
+    {
+      "source": "repair_items",
+      "target": "validate_checklist",
+      "conditional": true
+    },
+    {
+      "source": "save_checklist",
+      "target": "hold",
+      "conditional": true
+    },
+    {
+      "source": "save_checklist",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "validate_checklist",
+      "target": "hold",
+      "conditional": true
+    },
+    {
+      "source": "validate_checklist",
+      "target": "repair_items",
+      "conditional": true
+    },
+    {
+      "source": "validate_checklist",
+      "target": "save_checklist",
+      "conditional": true
+    },
+    {
+      "source": "result",
+      "target": "__end__"
+    }
+  ]
+}

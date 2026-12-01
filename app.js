@@ -119,6 +119,7 @@ function renderRelease(){
  renderImplementationRelease();
 }
 async function loadVersion(version){
+ if(version==='3'||version==='3.0'){const url=new URL('v3/',location.href);url.search=location.search;url.searchParams.set('version','3');url.hash=location.hash;location.assign(url.href);return;}
  if(!VERSIONS[version])version='2.2';const seq=++loadSequence;stop();$('.version-bar').setAttribute('aria-busy','true');
  try{
   let data=dataCache.get(version);if(!data){const response=await fetch(VERSIONS[version].file);if(!response.ok)throw Error(`content fetch ${response.status}`);data=await response.json();dataCache.set(version,data);}

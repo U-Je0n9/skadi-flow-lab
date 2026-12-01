@@ -1,0 +1,24 @@
+flowchart TD
+    checklist_context["checklist_context · 기존 목록·현장 제약"]
+    preparation_gate["preparation_gate · 조치 준비 정보가 필요한가"]
+    read_standby["read_standby · 예비 관계·준비 조건 확인"]
+    read_instructions["read_instructions · 방법과 선행 조건 조회"]
+    draft_checklist["draft_checklist · 실행 항목·이유 생성"]
+    validate_checklist["validate_checklist · 항목별 검증"]
+    repair_items["repair_items · 실패 항목만 보완"]
+    save_checklist["save_checklist · 검증한 목록 저장"]
+    hold["hold · 생성/저장 불가 보류"]
+    result["result · 체크리스트·이유 반환"]
+    checklist_context --> preparation_gate
+    preparation_gate -->|"점검 / 준비 정보 유효"| read_instructions
+    preparation_gate -->|"조치 + 준비 정보 부족"| read_standby
+    read_standby -->|"미확인 조건도 보존"| read_instructions
+    read_instructions --> draft_checklist
+    draft_checklist --> validate_checklist
+    validate_checklist -->|"유효 항목 있음·오류 없음/보완 완료"| save_checklist
+    validate_checklist -->|"오류 + 보완 0회"| repair_items
+    repair_items --> validate_checklist
+    validate_checklist -->|"실행 가능한 항목 없음"| hold
+    save_checklist -->|"저장 성공"| result
+    save_checklist -->|"저장 실패"| hold
+    hold --> result

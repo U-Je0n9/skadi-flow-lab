@@ -1,0 +1,11 @@
+{
+  "kind": "proposal_contract_tests",
+  "production_model_api_tested": false,
+  "compiled_graphs": 8,
+  "declared_edges_exercised": 93,
+  "scenario_paths": 57,
+  "scenario_count": 19,
+  "requirements_mapped": 35,
+  "external_dependencies": 9,
+  "future_requirements": 1
+}

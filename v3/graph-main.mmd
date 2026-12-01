@@ -1,0 +1,41 @@
+flowchart TD
+    load_context["load_context · 권한·대화 복원"]
+    interpret_turn["interpret_turn · 요청·관측 함께 해석"]
+    resolve_targets["resolve_targets · 지시 대상·센서 확정"]
+    route_request["route_request · 요청 경로 선택"]
+    clarify["clarify · 부족한 항목만 질문"]
+    S1["S1 · S1 · 알람"]
+    S2["S2 · S2 · 센서·진행"]
+    S3["S3 · S3 · 원인 도출"]
+    S4["S4 · S4 · 체크리스트"]
+    S5["S5 · S5 · 설비 질의"]
+    S6["S6 · S6 · 보고서"]
+    POST["POST · 업무 단계별 후처리"]
+    verify_result["verify_result · 사실·권한·출처 검증"]
+    compose_answer["compose_answer · 한 번만 최종 응답"]
+    validate_output["validate_output · 출력 계약 확인"]
+    repair_answer["repair_answer · 문제 부분만 보완"]
+    finish["finish · 결과 반환"]
+    load_context --> interpret_turn
+    interpret_turn --> resolve_targets
+    resolve_targets --> route_request
+    route_request -->|"S1"| S1
+    route_request -->|"S2"| S2
+    route_request -->|"S3"| S3
+    route_request -->|"S4"| S4
+    route_request -->|"S5"| S5
+    route_request -->|"S6"| S6
+    route_request -->|"대상/조건 부족"| clarify
+    S1 --> POST
+    S2 --> POST
+    S3 --> POST
+    S4 --> POST
+    S5 --> POST
+    S6 --> POST
+    clarify -->|"업무 변경 없음"| verify_result
+    POST --> verify_result
+    verify_result --> compose_answer
+    compose_answer --> validate_output
+    validate_output -->|"정상 또는 1회 보완 후 사실만"| finish
+    validate_output -->|"오류 + 보완 0회"| repair_answer
+    repair_answer -->|"재검사"| validate_output

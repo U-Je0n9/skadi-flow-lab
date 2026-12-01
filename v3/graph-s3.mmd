@@ -1,0 +1,15 @@
+flowchart TD
+    read_observations["read_observations · 현재 관측 갱신"]
+    search_causes["search_causes · 증상으로 근거 검색"]
+    reason_causes["reason_causes · 근거와 후보 연결"]
+    ground_causes["ground_causes · 적용성·인용 검증"]
+    propose_candidates["propose_candidates · 우선순위·변경 제안"]
+    insufficient["insufficient · 근거 부족 정리"]
+    result["result · 진단 제안 반환"]
+    read_observations -->|"현재값 부족도 명시"| search_causes
+    search_causes -->|"검색 실패면 빈 근거와 오류"| reason_causes
+    reason_causes --> ground_causes
+    ground_causes -->|"유효 후보 있음"| propose_candidates
+    ground_causes -->|"근거 없음/부적용"| insufficient
+    propose_candidates --> result
+    insufficient --> result

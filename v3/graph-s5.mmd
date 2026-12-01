@@ -1,0 +1,14 @@
+flowchart TD
+    plan_evidence["plan_evidence · 기존 정보로 충분한가"]
+    retrieve_evidence["retrieve_evidence · 부족한 근거 보강"]
+    relation_gate["relation_gate · 예비기 조회가 필요한가"]
+    read_relations["read_relations · 예비 관계·상태 읽기"]
+    reason_answer["reason_answer · 질문 답과 근거 정리"]
+    result["result · 질의 결과 반환"]
+    plan_evidence -->|"필요한 근거 부족"| retrieve_evidence
+    plan_evidence -->|"기존 근거/기록 충분"| relation_gate
+    retrieve_evidence -->|"부분 실패도 명시"| relation_gate
+    relation_gate -->|"조치에 예비 관계 필요"| read_relations
+    relation_gate -->|"불필요/검증된 캐시"| reason_answer
+    read_relations --> reason_answer
+    reason_answer --> result

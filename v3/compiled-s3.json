@@ -1,0 +1,156 @@
+{
+  "nodes": [
+    {
+      "id": "__start__",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "__start__"
+      }
+    },
+    {
+      "id": "read_observations",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "read_observations"
+      }
+    },
+    {
+      "id": "search_causes",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "search_causes"
+      }
+    },
+    {
+      "id": "reason_causes",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "reason_causes"
+      }
+    },
+    {
+      "id": "ground_causes",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "ground_causes"
+      }
+    },
+    {
+      "id": "propose_candidates",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "propose_candidates"
+      }
+    },
+    {
+      "id": "insufficient",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "insufficient"
+      }
+    },
+    {
+      "id": "result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "result"
+      }
+    },
+    {
+      "id": "__end__"
+    }
+  ],
+  "edges": [
+    {
+      "source": "__start__",
+      "target": "read_observations"
+    },
+    {
+      "source": "ground_causes",
+      "target": "insufficient",
+      "conditional": true
+    },
+    {
+      "source": "ground_causes",
+      "target": "propose_candidates",
+      "conditional": true
+    },
+    {
+      "source": "insufficient",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "propose_candidates",
+      "target": "result",
+      "conditional": true
+    },
+    {
+      "source": "read_observations",
+      "target": "search_causes",
+      "conditional": true
+    },
+    {
+      "source": "reason_causes",
+      "target": "ground_causes",
+      "conditional": true
+    },
+    {
+      "source": "search_causes",
+      "target": "reason_causes",
+      "conditional": true
+    },
+    {
+      "source": "result",
+      "target": "__end__"
+    }
+  ]
+}
