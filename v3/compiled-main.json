@@ -40,6 +40,45 @@
       }
     },
     {
+      "id": "recover_context",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "recover_context"
+      }
+    },
+    {
+      "id": "prepare_input",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "prepare_input"
+      }
+    },
+    {
+      "id": "select_task",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "select_task"
+      }
+    },
+    {
       "id": "resolve_targets",
       "type": "runnable",
       "data": {
@@ -63,6 +102,19 @@
           "RunnableCallable"
         ],
         "name": "route_request"
+      }
+    },
+    {
+      "id": "apply_control",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "apply_control"
       }
     },
     {
@@ -157,6 +209,19 @@
       }
     },
     {
+      "id": "collect_task_result",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "collect_task_result"
+      }
+    },
+    {
       "id": "POST",
       "type": "runnable",
       "data": {
@@ -241,37 +306,37 @@
   "edges": [
     {
       "source": "POST",
-      "target": "verify_result",
+      "target": "select_task",
       "conditional": true
     },
     {
       "source": "S1",
-      "target": "POST",
+      "target": "collect_task_result",
       "conditional": true
     },
     {
       "source": "S2",
-      "target": "POST",
+      "target": "collect_task_result",
       "conditional": true
     },
     {
       "source": "S3",
-      "target": "POST",
+      "target": "collect_task_result",
       "conditional": true
     },
     {
       "source": "S4",
-      "target": "POST",
+      "target": "collect_task_result",
       "conditional": true
     },
     {
       "source": "S5",
-      "target": "POST",
+      "target": "collect_task_result",
       "conditional": true
     },
     {
       "source": "S6",
-      "target": "POST",
+      "target": "collect_task_result",
       "conditional": true
     },
     {
@@ -279,8 +344,18 @@
       "target": "load_context"
     },
     {
+      "source": "apply_control",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
       "source": "clarify",
-      "target": "verify_result",
+      "target": "collect_task_result",
+      "conditional": true
+    },
+    {
+      "source": "collect_task_result",
+      "target": "POST",
       "conditional": true
     },
     {
@@ -290,12 +365,32 @@
     },
     {
       "source": "interpret_turn",
-      "target": "resolve_targets",
+      "target": "apply_control",
+      "conditional": true
+    },
+    {
+      "source": "interpret_turn",
+      "target": "recover_context",
       "conditional": true
     },
     {
       "source": "load_context",
       "target": "interpret_turn",
+      "conditional": true
+    },
+    {
+      "source": "prepare_input",
+      "target": "POST",
+      "conditional": true
+    },
+    {
+      "source": "prepare_input",
+      "target": "select_task",
+      "conditional": true
+    },
+    {
+      "source": "recover_context",
+      "target": "prepare_input",
       "conditional": true
     },
     {
@@ -340,7 +435,22 @@
     },
     {
       "source": "route_request",
+      "target": "apply_control",
+      "conditional": true
+    },
+    {
+      "source": "route_request",
       "target": "clarify",
+      "conditional": true
+    },
+    {
+      "source": "select_task",
+      "target": "resolve_targets",
+      "conditional": true
+    },
+    {
+      "source": "select_task",
+      "target": "verify_result",
       "conditional": true
     },
     {

@@ -7,7 +7,8 @@ flowchart TD
     read_procedure["read_procedure · 필요한 절차 보강"]
     unavailable["unavailable · 조회 불가 결과"]
     result["result · 센서·차트 결과 반환"]
-    plan_telemetry --> read_telemetry
+    plan_telemetry -->|"관측 필요"| read_telemetry
+    plan_telemetry -->|"절차 질문만 / 유효 관측 재사용"| procedure_gate
     read_telemetry --> telemetry_gate
     telemetry_gate -->|"전체 또는 일부 유효"| analyze_telemetry
     telemetry_gate -->|"전부 실패/없음"| unavailable
@@ -15,4 +16,4 @@ flowchart TD
     procedure_gate -->|"기존 근거 충분/불필요"| result
     procedure_gate -->|"절차 근거 부족"| read_procedure
     read_procedure -->|"근거 또는 부족 사유"| result
-    unavailable --> result
+    unavailable -->|"문서 설명은 계속 / 현장 준비 판단은 보류"| procedure_gate

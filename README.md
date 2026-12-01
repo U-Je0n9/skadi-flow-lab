@@ -115,13 +115,14 @@ python3 -m http.server 4182 --bind 127.0.0.1 --directory dist
 
 소스가 동시에 수정 중일 때는 `ai/src/skadi_ai`의 Python 파일을 임시 폴더에 복사하고 `SKADI_SOURCE_DIR=/임시경로/skadi_ai`를 `export_graph.py`, `control_flow.py`, `capture.py`, 검증 명령에 동일하게 지정할 수 있습니다. 공개 산출물에는 소스 디렉터리 경로가 아니라 파일별 해시만 포함합니다. `verify.py`는 기본적으로 현재 인접 제품 소스와 해시를 비교해 오래된 캡처를 감지합니다.
 
-## v3 · S1–S6 제안 설계
+## v3 · S1–S6 제안 설계 (2026-12-01 보완)
 
 - 공개 주소: https://u-je0n9.github.io/skadi-flow-lab/?version=3
-- 기존 v2/v2.1/v2.2를 보존하고 상단 버전 선택에 v3를 추가했습니다.
-- 8개 그래프, 74개 제안 노드, 15개 MCP 계약, 35개 요구사항, 19개 합성 시나리오를 제공합니다.
-- 그래프의 노드 상세와 실행 경로, 단계별 입력·출력·State, 전체 Markdown 설계서를 확인할 수 있습니다.
+- 기존 v2/v2.1/v2.2를 보존하고 v3만 갱신했습니다.
+- 8개 그래프, 80개 제안 노드, 15개 MCP 계약, 52개 요구사항, 41개 합성 시나리오를 제공합니다.
+- 같은 세션의 대화 원문·사건·표시 목록을 통한 기억 복원, 입력 정정 선반영, 작업별 대상·기간 분리, 체크리스트 선행 조건과 조치 이후 측정값 확인을 반영했습니다.
+- 출력 계약 13종과 노션 요구사항 23행의 대응 관계, 노드별 입력·출력·State와 전체 Markdown 설계서를 확인할 수 있습니다.
 - 실제 서비스 구현이 아닌 제안 설계입니다. 모델·DB·MCP를 호출하지 않으며 합성 입력과 예상 결과를 재생합니다.
-- `v3/model.py`, `scenarios.py`, `design-notes.md`가 원본입니다. `python3 v3/build.py`로 `dist/v3/`를 생성합니다.
-- LangGraph가 설치된 Python으로 `v3/verify.py`를 실행하면 토폴로지·State·요구사항 계약을 검사합니다. 운영 모델 성능 검사가 아닙니다.
+- `v3/model.py`, `scenarios.py`, `contracts.py`, `design-notes.md`, `db-contract.md`, `model-plan.md`, `notion-coverage.json`이 설계 원본입니다. `python3 v3/build.py`로 `dist/v3/`를 생성합니다.
+- LangGraph가 설치된 Python으로 `v3/verify.py`를 실행하면 그래프 8개·연결 109개·시나리오 41개의 계약을 검사합니다. 실제 모델의 응답 품질 검사는 아닙니다.
 - GitHub Pages는 저장소 루트를 제공합니다. v3 변경 후 `dist/v3/`의 생성 파일을 `v3/`에 복사하여 게시합니다.

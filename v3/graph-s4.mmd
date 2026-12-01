@@ -15,10 +15,10 @@ flowchart TD
     read_standby -->|"미확인 조건도 보존"| read_instructions
     read_instructions --> draft_checklist
     draft_checklist --> validate_checklist
-    validate_checklist -->|"유효 항목 있음·오류 없음/보완 완료"| save_checklist
+    validate_checklist -->|"유효/보류 항목 + 의존 DAG 검증 완료"| save_checklist
     validate_checklist -->|"오류 + 보완 0회"| repair_items
     repair_items --> validate_checklist
-    validate_checklist -->|"실행 가능한 항목 없음"| hold
+    validate_checklist -->|"유효한 초안 없음 / 의존 구조 오류"| hold
     save_checklist -->|"저장 성공"| result
     save_checklist -->|"저장 실패"| hold
     hold --> result

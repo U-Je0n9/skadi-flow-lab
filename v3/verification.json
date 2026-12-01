@@ -2,10 +2,13 @@
   "kind": "proposal_contract_tests",
   "production_model_api_tested": false,
   "compiled_graphs": 8,
-  "declared_edges_exercised": 93,
-  "scenario_paths": 57,
-  "scenario_count": 19,
-  "requirements_mapped": 35,
-  "external_dependencies": 9,
+  "declared_edges_exercised": 109,
+  "scenario_node_visits": 1053,
+  "scenario_count": 41,
+  "notion_rows_mapped": 23,
+  "output_profiles": 13,
+  "semantic_output_quality_tested": false,
+  "requirements_mapped": 52,
+  "external_dependencies": 13,
   "future_requirements": 1
 }

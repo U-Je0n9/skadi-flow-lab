@@ -27,6 +27,19 @@
       }
     },
     {
+      "id": "resolve_corrections",
+      "type": "runnable",
+      "data": {
+        "id": [
+          "langgraph",
+          "_internal",
+          "_runnable",
+          "RunnableCallable"
+        ],
+        "name": "resolve_corrections"
+      }
+    },
+    {
       "id": "review_candidates",
       "type": "runnable",
       "data": {
@@ -202,7 +215,17 @@
     },
     {
       "source": "phase_gate",
+      "target": "apply_transition",
+      "conditional": true
+    },
+    {
+      "source": "phase_gate",
       "target": "read_progress",
+      "conditional": true
+    },
+    {
+      "source": "phase_gate",
+      "target": "resolve_corrections",
       "conditional": true
     },
     {
@@ -218,6 +241,21 @@
     {
       "source": "read_progress",
       "target": "verify_progress",
+      "conditional": true
+    },
+    {
+      "source": "resolve_corrections",
+      "target": "apply_transition",
+      "conditional": true
+    },
+    {
+      "source": "resolve_corrections",
+      "target": "read_progress",
+      "conditional": true
+    },
+    {
+      "source": "resolve_corrections",
+      "target": "review_candidates",
       "conditional": true
     },
     {

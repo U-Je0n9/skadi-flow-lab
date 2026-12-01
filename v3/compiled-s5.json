@@ -116,6 +116,11 @@
       "conditional": true
     },
     {
+      "source": "read_relations",
+      "target": "retrieve_evidence",
+      "conditional": true
+    },
+    {
       "source": "reason_answer",
       "target": "result",
       "conditional": true

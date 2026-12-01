@@ -1,5 +1,6 @@
 flowchart TD
     phase_gate["phase_gate · 어떤 갱신이 필요한가"]
+    resolve_corrections["resolve_corrections · 정정의 영향 범위 확인"]
     review_candidates["review_candidates · 기존 후보 재검토"]
     expansion_gate["expansion_gate · 새 후보 검색 조건"]
     expand_causes["expand_causes · 새 관측으로 한 번 검색"]
@@ -10,16 +11,21 @@ flowchart TD
     save_progress["save_progress · 검증한 항목만 갱신"]
     apply_transition["apply_transition · 진행 단계·다음 행동"]
     result["result · 후처리 결과 반환"]
-    phase_gate -->|"검증된 원인 제안 / 검토 중 새 근거"| review_candidates
-    phase_gate -->|"조치 추천·진행 / 조치 목록 생성"| read_progress
-    phase_gate -->|"변경 없음"| result
+    phase_gate -->|"관측 정정"| resolve_corrections
+    resolve_corrections -->|"관련 후보 영향"| review_candidates
+    resolve_corrections -->|"체크 근거만 영향"| read_progress
+    resolve_corrections -->|"영향 없음 / 정정 대상 확인 대기"| apply_transition
+    phase_gate -->|"새 원인 제안 / 관련 새 근거: acting도 포함"| review_candidates
+    phase_gate -->|"완료·진행 보고 / 조치 준비"| read_progress
+    phase_gate -->|"pause/resume·명시 단계 전환"| apply_transition
+    phase_gate -->|"새 변경 없음"| result
     review_candidates --> expansion_gate
     expansion_gate -->|"추가 탐색 필요·한도 내"| expand_causes
     expansion_gate -->|"기존 근거 충분/이미 검색"| merge_candidates
     expand_causes --> ground_expansion
     ground_expansion --> merge_candidates
     merge_candidates -->|"체크 항목 변경 없음"| apply_transition
-    merge_candidates -->|"같은 관측으로 점검 항목 확인 가능"| read_progress
+    merge_candidates -->|"완료 보고도 있음 / 체크 근거 영향"| read_progress
     read_progress --> verify_progress
     verify_progress -->|"검증된 변경 있음"| save_progress
     verify_progress -->|"변경 없음/부족 정보"| apply_transition

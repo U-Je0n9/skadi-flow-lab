@@ -1,0 +1,237 @@
+{
+  "source": "https://app.notion.com/p/AI-9c00c043f0b6838ea97001cef1361ffa",
+  "checked_at": "2026-12-01",
+  "note": "23행 설계 매핑. 실행/LLM 품질 통과 아님. 보고서 차트 캡처·원인 설비 별도 산출물은 제외 범위.",
+  "rows": [
+    {
+      "row": 1,
+      "url": "https://app.notion.com/p/4990c043f0b682bd80c28143f960b90a",
+      "actor": "Agent",
+      "stage": "알람 확인",
+      "scenarios": [
+        "01"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 2,
+      "url": "https://app.notion.com/p/97c0c043f0b68288aa388131f663f768",
+      "actor": "User",
+      "stage": "특정 알람 조회",
+      "scenarios": [
+        "02"
+      ],
+      "scope": "사용자 수행·선택 입력"
+    },
+    {
+      "row": 3,
+      "url": "https://app.notion.com/p/3190c043f0b682fc94f201b0fb85fea3",
+      "actor": "Agent",
+      "stage": "트랜드 질의응답",
+      "scenarios": [
+        "02"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 4,
+      "url": "https://app.notion.com/p/1b90c043f0b68262a0ca018352022434",
+      "actor": "Agent",
+      "stage": "트랜드 질의응답",
+      "scenarios": [
+        "03"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 5,
+      "url": "https://app.notion.com/p/fcc0c043f0b68284b87b01da16d1c79d",
+      "actor": "Agent",
+      "stage": "원인 후보 추가",
+      "scenarios": [
+        "04"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 6,
+      "url": "https://app.notion.com/p/3e20c043f0b6835fb6a901361d691f34",
+      "actor": "Agent",
+      "stage": "체크리스트 생성",
+      "scenarios": [
+        "05"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 7,
+      "url": "https://app.notion.com/p/6680c043f0b68227a51a811e9fbc5953",
+      "actor": "User",
+      "stage": "실제 현장 점검 수행",
+      "scenarios": [
+        "06"
+      ],
+      "scope": "사용자 수행·선택 입력"
+    },
+    {
+      "row": 8,
+      "url": "https://app.notion.com/p/a2a0c043f0b682a38e2401868afcf58c",
+      "actor": "Agent",
+      "stage": "설비 질의응답",
+      "scenarios": [
+        "06"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 9,
+      "url": "https://app.notion.com/p/4de0c043f0b6830b8473816b90b8aaf2",
+      "actor": "Agent",
+      "stage": "설비 질의응답",
+      "scenarios": [
+        "07"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 10,
+      "url": "https://app.notion.com/p/7870c043f0b682079712010f4d98b71f",
+      "actor": "Agent",
+      "stage": "연속 처리",
+      "scenarios": [
+        "07"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 11,
+      "url": "https://app.notion.com/p/1f40c043f0b68301aa36018ca0fffdd4",
+      "actor": "Agent",
+      "stage": "설비 질의응답",
+      "scenarios": [
+        "08"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 12,
+      "url": "https://app.notion.com/p/9730c043f0b683aab0e2017fd1a19b2e",
+      "actor": "Agent",
+      "stage": "설비 질의응답",
+      "scenarios": [
+        "09"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 13,
+      "url": "https://app.notion.com/p/9c50c043f0b6822a8f3081636ae9de58",
+      "actor": "Agent",
+      "stage": "체크리스트 생성",
+      "scenarios": [
+        "10"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 14,
+      "url": "https://app.notion.com/p/8930c043f0b683feb401013b16248704",
+      "actor": "User",
+      "stage": "예비트레인 기동",
+      "scenarios": [
+        "11"
+      ],
+      "scope": "사용자 수행·선택 입력"
+    },
+    {
+      "row": 15,
+      "url": "https://app.notion.com/p/c670c043f0b68208ab0081fc665e91fa",
+      "actor": "Admin",
+      "stage": "예비트레인 기동",
+      "scenarios": [
+        "11"
+      ],
+      "scope": "외부: 관리자 조작·센서 시뮬레이션"
+    },
+    {
+      "row": 16,
+      "url": "https://app.notion.com/p/96c0c043f0b68289a91701a105381835",
+      "actor": "Agent",
+      "stage": "트랜드 질의응답 - 기동확인",
+      "scenarios": [
+        "11"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 17,
+      "url": "https://app.notion.com/p/3da0c043f0b6821ba9de81a562fcccde",
+      "actor": "User",
+      "stage": "기존트레인 정지",
+      "scenarios": [
+        "12"
+      ],
+      "scope": "사용자 수행·선택 입력"
+    },
+    {
+      "row": 18,
+      "url": "https://app.notion.com/p/6830c043f0b682e2b24981fa156c6c7c",
+      "actor": "Admin",
+      "stage": "기존트레인 정지",
+      "scenarios": [
+        "12"
+      ],
+      "scope": "외부: 관리자 조작·센서 시뮬레이션"
+    },
+    {
+      "row": 19,
+      "url": "https://app.notion.com/p/71e0c043f0b682609ca001102e19a0a8",
+      "actor": "Agent",
+      "stage": "트랜드 질의응답 - 정지확인",
+      "scenarios": [
+        "12"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 20,
+      "url": "https://app.notion.com/p/e810c043f0b683c6a42c81ab3d0ad046",
+      "actor": "Agent",
+      "stage": "트랜드 질의응답 - 지C-2100 정지 후 점검 (조치)",
+      "scenarios": [
+        "13"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 21,
+      "url": "https://app.notion.com/p/d6d0c043f0b682b09cbf0130eee411c6",
+      "actor": "User",
+      "stage": "조치 완료 확인",
+      "scenarios": [
+        "14"
+      ],
+      "scope": "사용자 수행·선택 입력"
+    },
+    {
+      "row": 22,
+      "url": "https://app.notion.com/p/9520c043f0b683f7b6208131c242fd6c",
+      "actor": "Agent",
+      "stage": "엣지케이스 대응 ",
+      "scenarios": [
+        "16"
+      ],
+      "scope": "AI 산출물 계약"
+    },
+    {
+      "row": 23,
+      "url": "https://app.notion.com/p/9440c043f0b683aea7c60122b476fe7b",
+      "actor": "Agent",
+      "stage": "보고서 ",
+      "scenarios": [
+        "15"
+      ],
+      "scope": "AI 산출물 계약"
+    }
+  ]
+}

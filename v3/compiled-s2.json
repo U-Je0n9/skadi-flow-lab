@@ -133,6 +133,11 @@
     },
     {
       "source": "plan_telemetry",
+      "target": "procedure_gate",
+      "conditional": true
+    },
+    {
+      "source": "plan_telemetry",
       "target": "read_telemetry",
       "conditional": true
     },
@@ -168,7 +173,7 @@
     },
     {
       "source": "unavailable",
-      "target": "result",
+      "target": "procedure_gate",
       "conditional": true
     },
     {
